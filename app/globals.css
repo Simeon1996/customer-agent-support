@@ -1,0 +1,161 @@
+@import "tailwindcss";
+
+/* ----------------------------------------------------------------------------
+   Hazel design tokens — warm editorial palette
+   Cream paper, terracotta accent, a serif display voice. Deliberately human
+   and hospitable rather than cold-SaaS.
+---------------------------------------------------------------------------- */
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    Roboto, Helvetica, Arial, sans-serif;
+  --font-serif: var(--font-fraunces), ui-serif, Georgia, Cambria, "Times New Roman",
+    Times, serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, "SF Mono", Menlo,
+    Consolas, monospace;
+
+  /* surfaces & ink — warm cream paper */
+  --color-canvas: #faf6f0;
+  --color-surface: #ffffff;
+  --color-elevated: #fffdfb;
+  --color-subtle: #f4ece2;
+  --color-border: #ece3d8;
+  --color-border-strong: #ddd0c0;
+  --color-ink: #2b2622;
+  --color-ink-soft: #5b5048;
+  --color-muted: #8a7d72;
+  --color-faint: #a89c8e;
+
+  /* brand accent (terracotta) */
+  --color-accent: #e2725b;
+  --color-accent-deep: #c75b44;
+  --color-accent-soft: #fbeae4;
+  --color-accent-ink: #b14a35;
+
+  /* status */
+  --color-resolved: #5f8b6a;
+  --color-resolved-soft: #e4efe5;
+  --color-attention: #d98a2b;
+  --color-attention-soft: #fbeedc;
+  --color-escalated: #c0492f;
+  --color-escalated-soft: #f8e3dd;
+
+  /* aliases kept for shared primitives */
+  --color-success: #5f8b6a;
+  --color-success-soft: #e4efe5;
+  --color-warn: #d98a2b;
+
+  /* source brand colors */
+  --color-src-helpcenter: #e2725b;
+  --color-src-shopify: #95bf47;
+  --color-src-stripe: #635bff;
+  --color-src-returns: #2f9e8f;
+  --color-src-macros: #d98a2b;
+  --color-src-tickets: #b1654a;
+
+  /* radii & shadow — soft, warm, rounded */
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+
+  --shadow-soft: 0 1px 2px rgba(74, 54, 38, 0.05), 0 1px 3px rgba(74, 54, 38, 0.06);
+  --shadow-card: 0 1px 2px rgba(74, 54, 38, 0.05), 0 8px 24px -6px rgba(74, 54, 38, 0.10);
+  --shadow-pop: 0 16px 40px -10px rgba(74, 54, 38, 0.22), 0 4px 12px rgba(74, 54, 38, 0.10);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--color-accent-soft);
+    color: var(--color-accent-ink);
+  }
+}
+
+/* thin, unobtrusive scrollbars */
+@layer utilities {
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-border-strong) transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: var(--color-border-strong);
+    border-radius: 9999px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  /* faint paper grain on the canvas for warmth */
+  .paper-grain {
+    background-image: radial-gradient(
+      rgba(122, 90, 60, 0.035) 1px,
+      transparent 1px
+    );
+    background-size: 4px 4px;
+  }
+}
+
+/* shimmer skeleton used while Hazel reads its sources */
+@keyframes hazel-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--color-subtle) 25%,
+    #efe2d2 37%,
+    var(--color-subtle) 63%
+  );
+  background-size: 200% 100%;
+  animation: hazel-shimmer 1.4s ease-in-out infinite;
+}
+
+/* blinking caret used while Hazel is drafting a reply */
+@keyframes hazel-caret {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+.hazel-caret::after {
+  content: "";
+  display: inline-block;
+  width: 2px;
+  height: 1.05em;
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  background: var(--color-accent);
+  animation: hazel-caret 1s steps(1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shimmer {
+    animation: none;
+  }
+  .hazel-caret::after {
+    animation: none;
+  }
+}
